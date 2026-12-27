@@ -2,9 +2,11 @@
 
 Aplikacja w przeglądarce: opisujesz słowami, czego potrzebujesz, a Claude pisze kod **DAX, VBA, SQL, Power Query (M), formuły Excela, ABAP, PySpark lub KQL**, dopasowany do programu: Excel, Power BI, SAP, Azure SQL, Microsoft Fabric albo baza danych.
 
-**▶ Otwórz aplikację: [https://damianbanasiak1990-sys.github.io/cloude-vda-macro-dax/](https://damianbanasiak1990-sys.github.io/cloude-vda-macro-dax/)**
+**▶ Pełna wersja na claude.ai (z generowaniem kodu): [https://claude.ai/artifact/4s9jCKJQybaZEos49KS3kv](https://claude.ai/artifact/4s9jCKJQybaZEos49KS3kv)**
+Wymaga zalogowania się na claude.ai. Kod jest generowany w ramach Twojego konta Claude.
 
-Na tej stronie działają biblioteki przykładów, szablony i historia. Generowanie kodu i analiza zdjęć działają, gdy aplikacja jest otwarta jako artefakt na claude.ai (więcej w sekcji „Jak uruchomić”).
+**▶ Wersja na GitHub Pages: [https://damianbanasiak1990-sys.github.io/cloude-vda-macro-dax/](https://damianbanasiak1990-sys.github.io/cloude-vda-macro-dax/)**
+Działają biblioteki przykładów, szablony i historia, bez generowania kodu i analizy zdjęć.
 
 ![Generator](docs/podglad-generator.png)
 
@@ -24,7 +26,7 @@ Na tej stronie działają biblioteki przykładów, szablony i historia. Generowa
 
 Aplikacja to trzy pliki: `index.html`, `app.js` i `lib.js`. Nie wymaga instalacji ani budowania.
 
-- **Pełna wersja, z generowaniem kodu:** działa jako artefakt na [claude.ai](https://claude.ai). Do rozmowy z Claude używa `window.claude` (`sample`), do zapisywania szablonów `db` i `user`, a do dyktowania `dictation`.
+- **Pełna wersja, z generowaniem kodu:** działa jako [artefakt na claude.ai](https://claude.ai/artifact/4s9jCKJQybaZEos49KS3kv). Do rozmowy z Claude używa `window.claude` (`sample`), do zapisywania szablonów `db` i `user`, a do dyktowania `dictation`.
 - **Zwykły serwer, np. [GitHub Pages](https://damianbanasiak1990-sys.github.io/cloude-vda-macro-dax/), albo otwarcie pliku na dysku:** działają biblioteki przykładów, szablony (zapisywane w przeglądarce) i historia. Przycisk „Napisz kod” pokaże wtedy informację, że generowanie działa tylko na claude.ai.
 
 ```bash
@@ -46,7 +48,9 @@ python3 -m http.server 8000   # potem otwórz http://localhost:8000
 
 A browser app where you describe what you need in plain words and Claude writes **DAX, VBA, SQL, Power Query (M), Excel formulas, ABAP, PySpark or KQL** for Excel, Power BI, SAP, Azure SQL, Microsoft Fabric or a database.
 
-**▶ Open the app: [https://damianbanasiak1990-sys.github.io/cloude-vda-macro-dax/](https://damianbanasiak1990-sys.github.io/cloude-vda-macro-dax/)** (example libraries, templates and history work there; code generation and image analysis need claude.ai).
+**▶ Full version on claude.ai (with code generation): [https://claude.ai/artifact/4s9jCKJQybaZEos49KS3kv](https://claude.ai/artifact/4s9jCKJQybaZEos49KS3kv)**: requires signing in to claude.ai; code is generated using your own Claude account.
+
+**▶ GitHub Pages version: [https://damianbanasiak1990-sys.github.io/cloude-vda-macro-dax/](https://damianbanasiak1990-sys.github.io/cloude-vda-macro-dax/)**: example libraries, templates and history, without code generation or image analysis.
 
 You can also:
 - **Attach a photo of the result you want** in the generator.
