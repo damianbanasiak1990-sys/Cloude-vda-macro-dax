@@ -1,0 +1,51 @@
+# Generator kodu DAX · VBA · SQL
+
+Aplikacja w przeglądarce: opisujesz słowami, czego potrzebujesz, a Claude pisze kod **DAX, VBA, SQL, Power Query (M), formuły Excela, ABAP, PySpark lub KQL**, dopasowany do programu: Excel, Power BI, SAP, Azure SQL, Microsoft Fabric albo baza danych.
+
+![Generator](docs/podglad-generator.png)
+
+## Co potrafi
+
+- **Generator.** Wybierasz program i język (albo „Automatycznie”) i opisujesz zadanie. Możesz też wrzucić **zdjęcie lub zrzut ekranu** tego, co chcesz uzyskać, np. raportu, tabeli albo szkicu z kartki. Wynik możesz dalej poprawiać zwykłymi słowami.
+- **Sprawdź i dopisz.**
+  - **Wyjaśnij błąd:** wrzucasz zrzut ekranu z błędem, a Claude prostymi słowami tłumaczy, co się stało i jak to naprawić.
+  - **Sprawdź i popraw:** Claude szuka błędów w Twoim kodzie i je poprawia.
+  - **Dopisz dalej:** Claude pisze kolejne wiersze kodu.
+  - **Zamień format:** Claude przepisuje kod na inny język albo porządkuje jego formatowanie.
+- **Biblioteki przykładów:** DAX, SQL (w tym SAP HANA i ABAP), VBA oraz Azure i Fabric, każda na poziomie podstawowym i rozszerzonym. Kod można kopiować albo przenieść do generatora, żeby go dopasować do swoich danych.
+- **Moje szablony:** zapisany opis Twoich tabel i kolumn oraz zasad pisania kodu, dołączany do każdego zapytania.
+- **Tryb Szybki i Dokładny**, podgląd kodu w trakcie pisania, historia, dyktowanie głosem i interfejs po polsku lub angielsku.
+
+## Jak uruchomić
+
+Aplikacja to trzy pliki: `index.html`, `app.js` i `lib.js`. Nie wymaga instalacji ani budowania.
+
+- **Pełna wersja, z generowaniem kodu:** działa jako artefakt na [claude.ai](https://claude.ai). Do rozmowy z Claude używa `window.claude` (`sample`), do zapisywania szablonów `db` i `user`, a do dyktowania `dictation`.
+- **Zwykły serwer, np. GitHub Pages, albo otwarcie pliku na dysku:** działają biblioteki przykładów, szablony (zapisywane w przeglądarce) i historia. Przycisk „Napisz kod” pokaże wtedy informację, że generowanie działa tylko na claude.ai.
+
+```bash
+# podgląd lokalnie
+python3 -m http.server 8000   # potem otwórz http://localhost:8000
+```
+
+## Struktura
+
+| Plik | Co zawiera |
+|---|---|
+| `index.html` | Układ strony i style |
+| `app.js` | Logika: generator, „Sprawdź i dopisz”, szablony, historia, podświetlanie składni, tłumaczenia PL/EN |
+| `lib.js` | Biblioteki przykładów (`window.LIB`) |
+
+---
+
+## English
+
+A browser app where you describe what you need in plain words and Claude writes **DAX, VBA, SQL, Power Query (M), Excel formulas, ABAP, PySpark or KQL** for Excel, Power BI, SAP, Azure SQL, Microsoft Fabric or a database.
+
+You can also:
+- **Attach a photo of the result you want** in the generator.
+- **Add a screenshot of an error** to get a plain-language explanation and a fix.
+- **Check, continue or convert existing code.**
+- **Browse example libraries** at basic and advanced levels.
+
+**Running it:** code generation works when the app runs as an artifact on claude.ai. Served anywhere else, the example libraries, templates and history still work.

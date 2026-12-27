@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generator kodu DAX VBA SQL</title>
+<meta name="claude:search" content="Dwujęzyczne (PL/EN) narzędzie: opisujesz zadanie, a Claude pisze kod DAX, VBA, SQL, PySpark, KQL, ABAP, Power Query M lub formułę Excela dla Excela, Power BI, SAP, Azure SQL i Microsoft Fabric. Wklejony kod sprawdza i poprawia, dopisuje kolejne wiersze albo zamienia na inny format. Ma biblioteki przykładów (podstawy i rozszerzone) z kopiowaniem i zapisywane szablony modeli danych. Przypomina asystenta programisty, ściągę lub generator formuł.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#e2e2e2,#2a2a2a);--red:#e4002b;--code:light-dark(#f4f4f4,#171717);--kw:light-dark(#0b3fb3,#7fb0ff);--str:light-dark(#a3122f,#ff8a9e);--com:light-dark(#6b6b6b,#8a8a8a);--num:light-dark(#7a4b00,#f0c070);--fn:light-dark(#5a1aa8,#c7a3ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+claude-header{display:flex;align-items:center;gap:12px;padding:12px max(16px,calc((100% - 1240px)/2));border-bottom:4px solid var(--ink);--claude-font-family:Archivo,sans-serif}
+claude-header h1{margin:0;font-size:clamp(20px,3.2vw,28px);font-stretch:112%;font-weight:800;line-height:1.05;flex:1}
+claude-header h1 .hl{color:var(--red)}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 48px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:13px;font-weight:700;margin:20px 0 8px;color:var(--mute)}
+h2:first-child{margin-top:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+textarea,select,input{font:16px/1.45 Archivo,sans-serif;width:100%;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:10px 12px;border-radius:0}
+textarea{resize:vertical}
+#req{min-height:130px}
+#ctx{min-height:70px;font-family:'JetBrains Mono',monospace;font-size:14px}
+select{min-height:44px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.reqwrap{position:relative}
+#mic{position:absolute;right:8px;bottom:10px;width:44px;height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+#mic[hidden]{display:none}
+#mic.on{color:var(--red)}
+#mic.on svg{animation:p 1s infinite}
+@keyframes p{50%{opacity:.4}}
+@media(prefers-reduced-motion:reduce){#mic.on svg{animation:none}}
+.go{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{font:700 16px Archivo,sans-serif;font-stretch:112%;min-height:48px;padding:0 22px;border:0;background:var(--red);color:#fff;cursor:pointer;border-radius:0}
+.btn:disabled{opacity:.5;cursor:wait}
+.ghost{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 14px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;border-radius:0}
+.ex{display:flex;flex-wrap:wrap;gap:6px}
+.ex button{font:14px/1.3 Archivo,sans-serif;text-align:left;min-height:44px;padding:8px 12px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;border-radius:0}
+.ex button:hover{border-color:var(--ink)}
+.ex b{color:var(--red);font-weight:700;margin-right:6px}
+#out{border-top:4px solid var(--ink);padding-top:16px;min-height:300px}
+.tag{display:inline-block;font:700 14px Archivo,sans-serif;background:var(--red);color:#fff;padding:2px 10px;margin-right:8px}
+.tag.alt{background:var(--ink);color:var(--bg)}
+#title{font-size:clamp(24px,3.6vw,40px);font-stretch:112%;font-weight:800;line-height:1.05;margin:10px 0 16px}
+.codebox{position:relative;background:var(--code);border-left:4px solid var(--red)}
+.codebox pre{margin:0;padding:16px 16px 16px 16px;font:14px/1.6 'JetBrains Mono',monospace;white-space:pre;tab-size:4;max-height:560px;overflow:auto}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 6px 6px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.bar .ghost{min-height:40px;border-width:1px;font-size:14px}
+.k{color:var(--kw);font-weight:600}.s{color:var(--str)}.c{color:var(--com);font-style:italic}.n{color:var(--num)}.f{color:var(--fn)}
+#out p{max-width:68ch}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;margin:8px 0}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+ol.steps li::before{content:counter(s);font-size:28px;font-weight:800;font-stretch:125%;line-height:1;color:var(--red)}
+.warn{border-left:4px solid var(--ink);padding:8px 12px;margin:8px 0;background:var(--code)}
+.empty{color:var(--mute);display:grid;gap:12px;padding:20px 0}
+.empty .big{font-size:clamp(56px,10vw,120px);font-weight:800;font-stretch:125%;line-height:.9;color:var(--ink)}
+.empty .big span{color:var(--red)}
+#status{font-size:14px;color:var(--mute);min-height:22px;margin-top:8px}
+#status.err{color:var(--red)}
+.refine{margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+.refine .row{display:flex;gap:8px;flex-wrap:wrap}
+.refine input{flex:1 1 220px;min-height:48px}
+#hist{list-style:none;padding:0;margin:0}
+#hist li{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line)}
+#hist button.h{flex:1;text-align:left;background:none;border:0;color:var(--ink);font:15px/1.35 Archivo,sans-serif;padding:10px 0;min-height:44px;cursor:pointer}
+#hist .tag{font-size:12px}
+#hist .del{background:none;border:0;color:var(--mute);width:44px;height:44px;cursor:pointer;font-size:18px}
+.note{font-size:13px;color:var(--mute)}
+nav{display:flex;gap:0;padding:0 max(16px,calc((100% - 1240px)/2));border-bottom:1px solid var(--line);overflow-x:auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-stretch:112%;padding:12px 16px;min-height:44px;border-bottom:4px solid transparent;margin-bottom:-1px}
+nav a[aria-current=page]{border-color:var(--red);color:var(--red)}
+[data-view][hidden]{display:none}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 48px}
+.lhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:12px}
+@media(max-width:760px){.lhead{grid-template-columns:minmax(0,1fr)}}
+.lhead h2{font-size:clamp(32px,5vw,52px);font-stretch:112%;font-weight:800;line-height:1.05;color:var(--ink);margin:0}
+.lhead p{margin:0;max-width:60ch}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}
+.filters input{flex:1 1 220px;min-height:44px;width:auto}
+.filters .seg button{min-height:44px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:24px}
+.card{border-top:4px solid var(--ink);padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:20px;font-stretch:112%;font-weight:800;line-height:1.15}
+.card .g{font-size:13px;color:var(--red);font-weight:700}
+.card p{margin:0;font-size:15px}
+.card .acts{display:flex;gap:8px;flex-wrap:wrap}
+.card pre{max-height:none}
+.tpl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.tpl select{flex:1 1 200px;width:auto}
+.tform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 20px}
+@media(max-width:760px){.tform{grid-template-columns:minmax(0,1fr)}}
+.tform label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
+.tform .full{grid-column:1/-1}
+.tform textarea{min-height:120px;font-family:'JetBrains Mono',monospace;font-size:14px}
+.tlist{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:0}
+.tlist li{border-top:2px solid var(--ink);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start}
+.tlist h3{margin:0 0 4px;font-size:22px;font-stretch:112%;font-weight:800}
+.tlist pre{margin:6px 0 0;font:13px/1.5 'JetBrains Mono',monospace;color:var(--mute);white-space:pre-wrap;max-height:90px;overflow:hidden}
+.tlist .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tlist .empty-t{grid-template-columns:1fr;color:var(--mute)}
+
+.langsw{display:flex;border:2px solid var(--ink);flex:none}
+.langsw button{font:700 14px Archivo,sans-serif;min-width:44px;min-height:40px;border:0;background:var(--bg);color:var(--ink);cursor:pointer;padding:0 10px}
+.langsw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lvl{margin:4px 0 6px}
+.lvl button{font-size:15px}
+#cancel[hidden]{display:none}
+.cnt{font-weight:400;opacity:.75;margin-left:4px}
+.ckgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;margin-top:8px}
+@media(max-width:900px){.ckgrid{grid-template-columns:minmax(0,1fr)}}
+#ck_code{min-height:280px;font:14px/1.5 'JetBrains Mono',monospace;tab-size:4;white-space:pre;overflow:auto}
+#ck_note{min-height:64px}
+#ck_out{border-top:4px solid var(--ink);padding-top:16px;min-height:300px}
+#ck_status{font-size:14px;color:var(--mute);min-height:22px;margin-top:8px}
+#ck_status.err{color:var(--red)}
+.iss{list-style:none;padding:0;margin:8px 0 16px}
+.iss li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+.iss .sev{font:700 12px Archivo,sans-serif;padding:3px 8px;white-space:nowrap}
+.sev.error{background:var(--red);color:#fff}.sev.warning{background:var(--ink);color:var(--bg)}.sev.tip{border:1px solid var(--ink)}
+.iss .ln{font-size:13px;color:var(--mute);margin-right:6px}
+.ok{border-left:4px solid var(--ink);padding:10px 12px;background:var(--code);margin:8px 0 16px}
+.mode{margin-top:12px;align-items:center}.mode .mlab{font-size:13px;color:var(--mute);margin-right:4px}.mode button{min-height:40px;font-size:14px;border-width:1px}
+.live .codebox pre{max-height:420px}
+.drop{display:flex;gap:12px;align-items:center;border:2px dashed var(--ink);padding:16px;min-height:72px;cursor:pointer;background:var(--code)}
+.drop.over{border-color:var(--red);border-style:solid}.drop.has{border-style:solid}
+.drop svg{flex:none;color:var(--red)}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.thumbs:empty{display:none}
+.thumbs figure{position:relative;margin:0;border:1px solid var(--line)}
+.thumbs img{display:block;height:96px;max-width:200px;object-fit:cover}
+.thumbs button{position:absolute;top:0;right:0;width:32px;height:32px;border:0;background:var(--ink);color:var(--bg);font-size:18px;cursor:pointer}
+p.row{display:flex;gap:8px;flex-wrap:wrap}
+.bar .btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+
+</style>
+</head>
+<body>
+<claude-header><h1><span data-t="title">Generator kodu</span> <span class="hl">DAX · VBA · SQL</span></h1>
+  <div class="langsw" id="langsw" role="group" aria-label="Język / Language"><button type="button" data-l="pl" lang="pl">PL</button><button type="button" data-l="en" lang="en">EN</button></div>
+</claude-header>
+<nav aria-label="Menu">
+  <a href="#generator" data-nav="generator" data-t="nav_gen">Generator</a>
+  <a href="#dax" data-nav="dax">DAX</a>
+  <a href="#sql" data-nav="sql" data-t="nav_sql">SQL i SAP</a>
+  <a href="#vba" data-nav="vba">VBA</a>
+  <a href="#fabric" data-nav="fabric" data-t="nav_fab">Azure i Fabric</a>
+  <a href="#sprawdz" data-nav="sprawdz" data-t="nav_check">Sprawdź i dopisz</a>
+  <a href="#szablony" data-nav="szablony" data-t="nav_tpl">Moje szablony</a>
+</nav>
+
+<main data-view="generator">
+<section>
+  <h2 data-t="h_prog">Program</h2>
+  <div class="seg" id="prog" role="group" data-ta="h_prog"></div>
+  <h2 data-t="h_lang">Język</h2>
+  <div class="seg" id="lang" role="group" data-ta="h_lang"></div>
+  <h2 id="dlab" data-t="h_dialect">Dialekt SQL / wersja</h2>
+  <select id="dialect" aria-labelledby="dlab"></select>
+  <h2 id="rlab" data-t="h_req">Co chcesz zrobić?</h2>
+  <div class="reqwrap">
+    <textarea id="req" aria-labelledby="rlab" data-tp="ph_req"></textarea>
+    <button id="mic" type="button" hidden data-ta="mic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></button>
+  </div>
+  <h2 id="g_ilab" data-t="g_img_h">Zdjęcie lub zrzut ekranu (opcjonalnie)</h2>
+  <div id="g_drop" class="drop" tabindex="0" role="button" aria-labelledby="g_ilab"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-t="g_img_drop"></span></div>
+  <input type="file" id="g_file" accept="image/*" multiple hidden>
+  <div id="g_thumbs" class="thumbs"></div>
+  <p class="note" data-t="g_img_tip"></p>
+  <h2 id="clab" data-t="h_ctx">Twoje tabele i kolumny (opcjonalnie)</h2>
+  <div class="tpl"><select id="tpick" data-ta="tpl_pick"></select><button class="ghost" type="button" id="tsave" data-t="tpl_save">Zapisz jako szablon</button></div>
+  <textarea id="ctx" aria-labelledby="clab" data-tp="ph_ctx"></textarea>
+  <div class="go">
+    <button class="btn" type="button" id="gen" data-t="btn_gen">Napisz kod</button>
+    <button class="ghost" type="button" id="cancel" hidden data-t="btn_cancel">Anuluj</button>
+    <button class="ghost" type="button" id="clear" data-t="btn_clear">Wyczyść</button>
+  </div>
+  <div class="seg mode" id="mode" role="group" data-ta="mode"></div>
+  <div id="status" role="status"></div>
+  <h2 data-t="h_ex">Przykłady</h2>
+  <div class="ex" id="ex"></div>
+  <h2 data-t="h_hist">Historia</h2>
+  <ul id="hist"></ul>
+  <p class="note" id="hnote" data-t="hist_note">Historia zapisuje się tylko w tej przeglądarce.</p>
+</section>
+<section id="out" aria-live="polite"></section>
+</main>
+
+<div class="wrap" data-view="lib" hidden>
+  <div class="lhead"><h2 id="lt"></h2><p id="ld"></p></div>
+  <div class="seg lvl" id="lvl" role="group"></div>
+  <div class="filters"><input id="lq" type="search" data-tp="ph_search" data-ta="ph_search"><div class="seg" id="lg"></div></div>
+  <p class="note" id="lnote"></p>
+  <div class="cards" id="lc"></div>
+</div>
+
+<div class="wrap" data-view="sprawdz" hidden>
+  <div class="lhead"><h2 data-t="ck_h">Sprawdź i dopisz</h2><p data-t="ck_intro"></p></div>
+  <div class="ckgrid">
+  <section>
+    <h2 id="ck_ilab" data-t="img_h">Zrzut ekranu (opcjonalnie)</h2>
+    <div id="drop" class="drop" tabindex="0" role="button" aria-labelledby="ck_ilab"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="1"/><path d="M3 14l5-4 4 3 3-2 6 5"/><circle cx="15.5" cy="8.5" r="1.5"/></svg><span data-t="img_drop">Wklej zrzut ekranu (Ctrl+V), przeciągnij go tutaj albo kliknij, żeby wybrać plik</span></div>
+    <input type="file" id="ck_file" accept="image/*" multiple hidden>
+    <div id="thumbs" class="thumbs"></div>
+    <p class="note" data-t="img_tip"></p>
+    <h2 data-t="ck_act">Co zrobić?</h2>
+    <div class="seg" id="ck_act" role="group" data-ta="ck_act"></div>
+    <h2 id="ck_llab" data-t="ck_lang">Język kodu</h2>
+    <select id="ck_lang" aria-labelledby="ck_llab"></select>
+    <div id="ck_tw" hidden><h2 id="ck_tlab" data-t="ck_target">Zamień na</h2><select id="ck_target" aria-labelledby="ck_tlab"></select></div>
+    <h2 id="ck_clab" data-t="ck_code">Twój kod</h2>
+    <textarea id="ck_code" spellcheck="false" aria-labelledby="ck_clab" data-tp="ph_ck_code"></textarea>
+    <h2 id="ck_nlab" data-t="ck_note">Wskazówki dla Claude (opcjonalnie)</h2>
+    <textarea id="ck_note" aria-labelledby="ck_nlab" data-tp="ph_ck_note"></textarea>
+    <div class="go">
+      <button class="btn" type="button" id="ck_go" data-t="ck_go">Wykonaj</button>
+      <button class="ghost" type="button" id="ck_cancel" hidden data-t="btn_cancel">Anuluj</button>
+      <button class="ghost" type="button" id="ck_clear" data-t="btn_clear">Wyczyść</button>
+    </div>
+    <div class="seg mode" id="ck_mode" role="group" data-ta="mode"></div>
+    <div id="ck_status" role="status"></div>
+  </section>
+  <section id="ck_out" aria-live="polite"></section>
+  </div>
+</div>
+
+<div class="wrap" data-view="szablony" hidden>
+  <div class="lhead"><h2 data-t="tpl_h">Moje szablony</h2><p data-t="tpl_intro"></p></div>
+  <form class="tform" id="tf">
+    <label class="full"><span data-t="tpl_name">Nazwa szablonu</span><input id="t_name" data-tp="ph_tname" required></label>
+    <label><span data-t="h_prog">Program</span><select id="t_prog"></select></label>
+    <label><span data-t="h_lang">Język</span><select id="t_lang"></select></label>
+    <label class="full"><span data-t="h_dialect">Dialekt / wersja</span><select id="t_dialect"></select></label>
+    <label class="full"><span data-t="tpl_ctx">Tabele i kolumny</span><textarea id="t_ctx" data-tp="ph_tctx"></textarea></label>
+    <label class="full"><span data-t="tpl_rules">Zasady i konwencje (opcjonalnie)</span><textarea id="t_rules" style="min-height:70px" data-tp="ph_trules"></textarea></label>
+    <div class="go full" style="margin-top:0"><button class="btn" id="t_save" type="submit" data-t="tpl_btn_save">Zapisz szablon</button><button class="ghost" type="button" id="t_new" data-t="tpl_btn_new">Nowy</button></div>
+  </form>
+  <p class="note" id="t_store" role="status"></p>
+  <ul class="tlist" id="tlist"></ul>
+</div>
+<script src="lib.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
