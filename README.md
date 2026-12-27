@@ -5,7 +5,7 @@ Aplikacja w przeglądarce: opisujesz słowami, czego potrzebujesz, a Claude pisz
 **▶ Pełna wersja na claude.ai (z generowaniem kodu): [https://claude.ai/artifact/4s9jCKJQybaZEos49KS3kv](https://claude.ai/artifact/4s9jCKJQybaZEos49KS3kv)**
 Wymaga zalogowania się na claude.ai. Kod jest generowany w ramach Twojego konta Claude.
 
-**▶ Wersja na GitHub Pages: [https://damianbanasiak1990-sys.github.io/cloude-vda-macro-dax/](https://damianbanasiak1990-sys.github.io/cloude-vda-macro-dax/)**
+**▶ Wersja na GitHub Pages: [https://damianbanasiak1990-sys.github.io/Cloude-vda-macro-dax/](https://damianbanasiak1990-sys.github.io/Cloude-vda-macro-dax/)**
 Działają biblioteki przykładów, szablony i historia, bez generowania kodu i analizy zdjęć.
 
 ![Generator](docs/podglad-generator.png)
@@ -27,7 +27,7 @@ Działają biblioteki przykładów, szablony i historia, bez generowania kodu i 
 Aplikacja to trzy pliki: `index.html`, `app.js` i `lib.js`. Nie wymaga instalacji ani budowania.
 
 - **Pełna wersja, z generowaniem kodu:** działa jako [artefakt na claude.ai](https://claude.ai/artifact/4s9jCKJQybaZEos49KS3kv). Do rozmowy z Claude używa `window.claude` (`sample`), do zapisywania szablonów `db` i `user`, a do dyktowania `dictation`.
-- **Zwykły serwer, np. [GitHub Pages](https://damianbanasiak1990-sys.github.io/cloude-vda-macro-dax/), albo otwarcie pliku na dysku:** działają biblioteki przykładów, szablony (zapisywane w przeglądarce) i historia. Przycisk „Napisz kod” pokaże wtedy informację, że generowanie działa tylko na claude.ai.
+- **Zwykły serwer, np. [GitHub Pages](https://damianbanasiak1990-sys.github.io/Cloude-vda-macro-dax/), albo otwarcie pliku na dysku:** działają biblioteki przykładów, szablony (zapisywane w przeglądarce) i historia. Przycisk „Napisz kod” pokaże wtedy informację, że generowanie działa tylko na claude.ai.
 
 ```bash
 # podgląd lokalnie
@@ -50,7 +50,7 @@ A browser app where you describe what you need in plain words and Claude writes 
 
 **▶ Full version on claude.ai (with code generation): [https://claude.ai/artifact/4s9jCKJQybaZEos49KS3kv](https://claude.ai/artifact/4s9jCKJQybaZEos49KS3kv)**: requires signing in to claude.ai; code is generated using your own Claude account.
 
-**▶ GitHub Pages version: [https://damianbanasiak1990-sys.github.io/cloude-vda-macro-dax/](https://damianbanasiak1990-sys.github.io/cloude-vda-macro-dax/)**: example libraries, templates and history, without code generation or image analysis.
+**▶ GitHub Pages version: [https://damianbanasiak1990-sys.github.io/Cloude-vda-macro-dax/](https://damianbanasiak1990-sys.github.io/Cloude-vda-macro-dax/)**: example libraries, templates and history, without code generation or image analysis.
 
 You can also:
 - **Attach a photo of the result you want** in the generator.
