@@ -49,3 +49,7 @@ You can also:
 - **Browse example libraries** at basic and advanced levels.
 
 **Running it:** code generation works when the app runs as an artifact on claude.ai. Served anywhere else, the example libraries, templates and history still work.
+
+## Licencja / License
+
+[MIT](LICENSE): możesz swobodnie używać, zmieniać i udostępniać ten kod, także komercyjnie, pod warunkiem zachowania informacji o licencji. / Free to use, modify and share, including commercially, as long as the license notice is kept.
