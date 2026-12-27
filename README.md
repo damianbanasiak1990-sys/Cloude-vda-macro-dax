@@ -2,6 +2,10 @@
 
 Aplikacja w przeglądarce: opisujesz słowami, czego potrzebujesz, a Claude pisze kod **DAX, VBA, SQL, Power Query (M), formuły Excela, ABAP, PySpark lub KQL**, dopasowany do programu: Excel, Power BI, SAP, Azure SQL, Microsoft Fabric albo baza danych.
 
+**▶ Otwórz aplikację: [https://damianbanasiak1990-sys.github.io/cloude-vda-macro-dax/](https://damianbanasiak1990-sys.github.io/cloude-vda-macro-dax/)**
+
+Na tej stronie działają biblioteki przykładów, szablony i historia. Generowanie kodu i analiza zdjęć działają, gdy aplikacja jest otwarta jako artefakt na claude.ai (więcej w sekcji „Jak uruchomić”).
+
 ![Generator](docs/podglad-generator.png)
 
 ## Co potrafi
@@ -21,7 +25,7 @@ Aplikacja w przeglądarce: opisujesz słowami, czego potrzebujesz, a Claude pisz
 Aplikacja to trzy pliki: `index.html`, `app.js` i `lib.js`. Nie wymaga instalacji ani budowania.
 
 - **Pełna wersja, z generowaniem kodu:** działa jako artefakt na [claude.ai](https://claude.ai). Do rozmowy z Claude używa `window.claude` (`sample`), do zapisywania szablonów `db` i `user`, a do dyktowania `dictation`.
-- **Zwykły serwer, np. GitHub Pages, albo otwarcie pliku na dysku:** działają biblioteki przykładów, szablony (zapisywane w przeglądarce) i historia. Przycisk „Napisz kod” pokaże wtedy informację, że generowanie działa tylko na claude.ai.
+- **Zwykły serwer, np. [GitHub Pages](https://damianbanasiak1990-sys.github.io/cloude-vda-macro-dax/), albo otwarcie pliku na dysku:** działają biblioteki przykładów, szablony (zapisywane w przeglądarce) i historia. Przycisk „Napisz kod” pokaże wtedy informację, że generowanie działa tylko na claude.ai.
 
 ```bash
 # podgląd lokalnie
@@ -41,6 +45,8 @@ python3 -m http.server 8000   # potem otwórz http://localhost:8000
 ## English
 
 A browser app where you describe what you need in plain words and Claude writes **DAX, VBA, SQL, Power Query (M), Excel formulas, ABAP, PySpark or KQL** for Excel, Power BI, SAP, Azure SQL, Microsoft Fabric or a database.
+
+**▶ Open the app: [https://damianbanasiak1990-sys.github.io/cloude-vda-macro-dax/](https://damianbanasiak1990-sys.github.io/cloude-vda-macro-dax/)** (example libraries, templates and history work there; code generation and image analysis need claude.ai).
 
 You can also:
 - **Attach a photo of the result you want** in the generator.
