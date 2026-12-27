@@ -73,6 +73,8 @@ ol.steps li::before{content:counter(s);font-size:28px;font-weight:800;font-stret
 #hist .tag{font-size:12px}
 #hist .del{background:none;border:0;color:var(--mute);width:44px;height:44px;cursor:pointer;font-size:18px}
 .note{font-size:13px;color:var(--mute)}
+.foot{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;max-width:1240px;margin:0 auto;padding:20px 16px 32px;border-top:3px solid var(--ink);font-size:14px;box-sizing:border-box}
+.foot a{color:var(--ink)}.foot .fbbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--ink);font-weight:700;text-decoration:none}.foot .fbbtn:hover{border-color:var(--red);color:var(--red)}
 nav{display:flex;gap:0;padding:0 max(16px,calc((100% - 1240px)/2));border-bottom:1px solid var(--line);overflow-x:auto}
 nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-stretch:112%;padding:12px 16px;min-height:44px;border-bottom:4px solid transparent;margin-bottom:-1px}
 nav a[aria-current=page]{border-color:var(--red);color:var(--red)}
@@ -243,6 +245,11 @@ p.row{display:flex;gap:8px;flex-wrap:wrap}
   <p class="note" id="t_store" role="status"></p>
   <ul class="tlist" id="tlist"></ul>
 </div>
+<footer class="foot">
+  <span data-t="fb_q">Coś nie działa albo masz pomysł?</span>
+  <a class="ghost fbbtn" href="https://github.com/damianbanasiak1990-sys/Cloude-vda-macro-dax/issues/new/choose" target="_blank" rel="noopener noreferrer" data-t="fb_btn">Zgłoś opinię lub błąd</a>
+  <a href="https://github.com/damianbanasiak1990-sys/Cloude-vda-macro-dax/issues" target="_blank" rel="noopener noreferrer" data-t="fb_all">Zobacz zgłoszenia</a>
+</footer>
 <script src="lib.js" defer></script>
 <script src="app.js" defer></script>
 </body>

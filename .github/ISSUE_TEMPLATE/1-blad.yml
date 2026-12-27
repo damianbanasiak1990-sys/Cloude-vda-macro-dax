@@ -1,0 +1,47 @@
+name: "🐞 Błąd / Bug"
+description: "Coś nie działa albo kod od Claude daje błąd. / Something is broken or the generated code fails."
+title: "[Błąd] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Dziękuję za zgłoszenie! Nie musisz znać fachowych nazw – opisz po prostu, co widzisz.
+        **Nie wklejaj haseł, danych firmy ani danych osobowych** – to zgłoszenie jest publiczne.
+  - type: dropdown
+    id: gdzie
+    attributes:
+      label: "Gdzie wystąpił problem?"
+      options:
+        - "Generator"
+        - "Sprawdź i dopisz"
+        - "Biblioteka przykładów (DAX, SQL, VBA, Azure i Fabric)"
+        - "Moje szablony"
+        - "Kod uruchomiony w Excelu / Power BI / SAP / bazie danych"
+        - "Inne"
+    validations:
+      required: true
+  - type: textarea
+    id: co
+    attributes:
+      label: "Co robiłeś/aś?"
+      description: "Krok po kroku, co kliknąłeś i co wpisałeś."
+      placeholder: "1. Wybrałem Power BI i DAX\n2. Wpisałem: suma sprzedaży rok do roku\n3. Kliknąłem „Napisz kod”"
+    validations:
+      required: true
+  - type: textarea
+    id: wynik
+    attributes:
+      label: "Co się stało?"
+      description: "Treść błędu albo co wyszło inaczej, niż się spodziewałeś. Zrzut ekranu możesz przeciągnąć tutaj."
+    validations:
+      required: true
+  - type: textarea
+    id: oczekiwane
+    attributes:
+      label: "Czego się spodziewałeś/aś? (opcjonalnie)"
+  - type: input
+    id: srodowisko
+    attributes:
+      label: "Przeglądarka i urządzenie (opcjonalnie)"
+      placeholder: "np. Chrome na Windows, Safari na iPhonie, aplikacja Claude"

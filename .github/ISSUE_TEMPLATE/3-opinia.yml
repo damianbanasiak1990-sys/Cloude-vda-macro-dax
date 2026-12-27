@@ -1,0 +1,37 @@
+name: "💬 Opinia / Feedback"
+description: "Napisz, co Ci się podoba, a co nie. / Tell us what you like and what you don't."
+title: "[Opinia] "
+labels: ["feedback"]
+body:
+  - type: dropdown
+    id: ocena
+    attributes:
+      label: "Jak oceniasz aplikację?"
+      options:
+        - "⭐⭐⭐⭐⭐ Świetna"
+        - "⭐⭐⭐⭐ Dobra"
+        - "⭐⭐⭐ Może być"
+        - "⭐⭐ Słaba"
+        - "⭐ Nie działa dla mnie"
+    validations:
+      required: true
+  - type: textarea
+    id: plus
+    attributes:
+      label: "Co Ci się podoba?"
+  - type: textarea
+    id: minus
+    attributes:
+      label: "Co warto poprawić?"
+  - type: dropdown
+    id: uzycie
+    attributes:
+      label: "Do czego najczęściej jej używasz? (opcjonalnie)"
+      multiple: true
+      options:
+        - "DAX / Power BI"
+        - "VBA / Excel"
+        - "SQL / SAP"
+        - "Azure / Microsoft Fabric"
+        - "Wyjaśnianie błędów ze zrzutu ekranu"
+        - "Nauka z przykładów"

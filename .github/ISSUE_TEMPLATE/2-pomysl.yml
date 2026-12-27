@@ -1,0 +1,25 @@
+name: "💡 Pomysł / Feature idea"
+description: "Zaproponuj nową funkcję, język, program albo przykład. / Suggest a new feature, language, app or example."
+title: "[Pomysł] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: pomysl
+    attributes:
+      label: "Co chciałbyś/chciałabyś dodać albo zmienić?"
+      placeholder: "np. przykłady DAX dla magazynu, obsługa Google Sheets, eksport do pliku…"
+    validations:
+      required: true
+  - type: textarea
+    id: po_co
+    attributes:
+      label: "Do czego by Ci się to przydało?"
+      description: "Krótko opisz sytuację z pracy – to pomaga zrobić to dobrze."
+  - type: dropdown
+    id: waga
+    attributes:
+      label: "Jak bardzo tego potrzebujesz?"
+      options:
+        - "Byłoby miło"
+        - "Przydałoby się często"
+        - "Bardzo tego brakuje"

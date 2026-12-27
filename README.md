@@ -60,6 +60,12 @@ You can also:
 
 **Running it:** code generation works when the app runs as an artifact on claude.ai. Served anywhere else, the example libraries, templates and history still work.
 
+## Opinie i zgłoszenia / Feedback
+
+Coś nie działa, masz pomysł albo chcesz podzielić się opinią? **[Dodaj zgłoszenie](https://github.com/damianbanasiak1990-sys/Cloude-vda-macro-dax/issues/new/choose)** i wybierz: 🐞 Błąd, 💡 Pomysł albo 💬 Opinia. Ten sam przycisk jest na dole strony w aplikacji. Zgłoszenia są publiczne, więc nie wklejaj haseł ani danych firmy.
+
+Found a bug or have an idea? **[Open an issue](https://github.com/damianbanasiak1990-sys/Cloude-vda-macro-dax/issues/new/choose)**. There's also a button at the bottom of the app.
+
 ## Licencja / License
 
 [MIT](LICENSE): możesz swobodnie używać, zmieniać i udostępniać ten kod, także komercyjnie, pod warunkiem zachowania informacji o licencji. / Free to use, modify and share, including commercially, as long as the license notice is kept.
