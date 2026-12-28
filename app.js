@@ -585,10 +585,14 @@ $('tf').addEventListener('submit', async e => {
   const id = editId || ('t' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
   const rec = {name, prog: $('t_prog').value, lang: $('t_lang').value, dialect: $('t_dialect').value, ctx: $('t_ctx').value, rules: $('t_rules').value, updated: Date.now()};
   $('t_save').disabled = true;
+  const saveLocal = () => { const all = tLocal().filter(x => x.id !== id); all.push({...rec, id}); if (!LS.set(TKEY, all)) throw new Error('ls'); T = sortT(all); renderT(); };
   try {
-    if (tdb) await tdb.doc(tpath + '/' + id).set(rec);
-    else { const all = tLocal().filter(x => x.id !== id); all.push({...rec, id}); if (!LS.set(TKEY, all)) throw new Error('ls'); T = sortT(all); renderT(); }
-    $('t_store').textContent = STR[L].tpl_saved(name); resetForm();
+    let note = '';
+    if (tdb) {
+      try { await tdb.doc(tpath + '/' + id).set(rec); }
+      catch { tLocalMode(); saveLocal(); note = ' ' + t('tpl_local'); }   // np. osoba spoza organizacji: baza nie przyjmuje zapisu
+    } else saveLocal();
+    $('t_store').textContent = STR[L].tpl_saved(name) + note; resetForm();
   } catch { $('t_store').textContent = t('tpl_fail'); }
   finally { $('t_save').disabled = false; }
 });
@@ -611,7 +615,8 @@ $('tlist').addEventListener('click', async e => {
     } catch { $('t_store').textContent = t('tpl_delfail'); }
   }
 });
-let tStoreKey = '';
+let tStoreKey = '', tUnsub = null;
+function tLocalMode() { try { tUnsub?.(); } catch {} tUnsub = null; tdb = null; T = sortT(tLocal()); renderT(); tStore('tpl_local'); }
 function tStore(k) { tStoreKey = k; $('t_store').textContent = k ? t(k) : ''; }
 
 
@@ -907,11 +912,11 @@ samplePromise.then(x => {
     const uid = await user.id(); if (!uid) throw new Error('no id');
     tdb = db; tpath = 'data/users/' + uid + '/lists/szablony';
     const timer = setTimeout(() => tStore('tpl_slow'), 10000);
-    db.collection(tpath).onSnapshot(snap => {
+    tUnsub = db.collection(tpath).onSnapshot(snap => {
       clearTimeout(timer);
       T = sortT(snap.docs.map(x => ({...x.data(), id: x.id})));
       renderT(); if (tStoreKey === 'tpl_slow') tStore('tpl_acct');
-    }, () => { clearTimeout(timer); tStore('tpl_loadfail'); });
+    }, () => { clearTimeout(timer); tLocalMode(); });   // brak dostępu do bazy: szablony w przeglądarce
     tStore('tpl_acct');
   } catch { tdb = null; T = sortT(tLocal()); renderT(); tStore('tpl_local'); }
 })();
