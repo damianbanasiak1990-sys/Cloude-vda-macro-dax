@@ -85,14 +85,7 @@ ol.steps li::before{content:counter(s);font-size:28px;font-weight:800;font-stret
 .note{font-size:13px;color:var(--mute)}
 .apiwrap{max-width:1240px;margin:0 auto;padding:16px 16px 0;box-sizing:border-box}
 .apibox{border:2px solid var(--ink);background:var(--code)}
-.apibox summary{cursor:pointer;padding:12px 16px;font-weight:700;min-height:24px}
-.apibox summary #ap_state{font-weight:400;color:var(--mute);margin-left:8px}.apibox summary #ap_state.apon{color:inherit}
-.apibox summary #ap_state.apon::before{content:"● ";color:#1a8a3a}
-.apibody{padding:0 16px 16px}.aprow{display:grid;gap:6px;font-size:13px;font-weight:700}
-.aprow input{font:inherit;font-weight:400;font-family:"JetBrains Mono",monospace;padding:10px 12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);min-width:0}
-.apchk{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px}.apchk input{width:18px;height:18px}
-#ap_msg{min-height:1.2em;margin:8px 0 0;font-size:14px}#ap_msg.err{color:var(--red)}
-.apibody .note a{color:var(--ink)}
+.apibox{padding:14px 16px}.apibox p{margin:0}.apihead{font-weight:700}.apitxt{margin:6px 0 12px!important;font-size:14px}.apibox a.btn{display:inline-block;text-decoration:none;line-height:48px}
 .foot{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;max-width:1240px;margin:0 auto;padding:20px 16px 32px;border-top:3px solid var(--ink);font-size:14px;box-sizing:border-box}
 .foot a{color:var(--ink)}.foot .fbbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--ink);font-weight:700;text-decoration:none}.foot .fbbtn:hover{border-color:var(--red);color:var(--red)}
 nav{display:flex;gap:0;padding:0 max(16px,calc((100% - 1240px)/2));border-bottom:1px solid var(--line);overflow-x:auto}
@@ -176,17 +169,11 @@ p.row{display:flex;gap:8px;flex-wrap:wrap}
   <a href="#szablony" data-nav="szablony" data-t="nav_tpl">Moje szablony</a>
 </nav>
 
-<div class="apiwrap"><details id="apibox" class="apibox" hidden>
-  <summary><span data-t="ap_title">Własny klucz API</span> <span id="ap_state"></span></summary>
-  <div class="apibody">
-    <label class="aprow"><span data-t="ap_label">Klucz API Anthropic</span>
-      <input id="ap_key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></label>
-    <label class="apchk"><input type="checkbox" id="ap_rem"> <span data-t="ap_rem">Zapamiętaj w tej przeglądarce</span></label>
-    <div class="go" style="margin-top:8px"><button class="btn" type="button" id="ap_save" data-t="ap_save">Zapisz klucz</button><button class="ghost" type="button" id="ap_del" hidden data-t="ap_del">Usuń klucz</button></div>
-    <p id="ap_msg" role="status"></p>
-    <p class="note"><span data-t="ap_info"></span> <a href="https://platform.claude.com/" target="_blank" rel="noopener noreferrer" data-t="ap_link">Otwórz konsolę Anthropic</a></p>
-  </div>
-</details></div>
+<div class="apiwrap"><div id="apibox" class="apibox" role="note" hidden>
+  <p class="apihead" data-t="cl_title">Generowanie kodu działa w wersji na claude.ai</p>
+  <p class="apitxt"><span data-t="cl_info"></span></p>
+  <p><a class="btn" href="https://claude.ai/artifact/4s9jCKJQybaZEos49KS3kv" target="_blank" rel="noopener noreferrer" data-t="cl_link">Otwórz na claude.ai</a></p>
+</div></div>
 
 <main data-view="generator">
 <section>

@@ -48,10 +48,9 @@ pl: {
   copy:'Kopiuj', copied:'Skopiowano', selected:'Zaznaczono, naciśnij Ctrl+C', done:'Gotowe',
   st_writing:'Piszę kod…', st_need:'Najpierw opisz, czego potrzebujesz.', st_err:'Nie udało się wygenerować kodu. Spróbuj ponownie lub doprecyzuj opis.',
   st_rate:'Za dużo zapytań naraz. Odczekaj chwilę i spróbuj ponownie.', st_grant:'Brak zgody na użycie Claude na tej stronie.',
-  st_open:'Do generowania potrzebny jest claude.ai albo własny klucz API. Wpisz klucz w polu „Własny klucz API” wyżej.',
-  st_badkey:'Klucz API jest nieprawidłowy albo wygasł. Sprawdź go i wpisz ponownie.', st_credit:'Na koncie API brakuje środków. Doładuj je w konsoli Anthropic.', st_busy:'Serwery Claude są teraz przeciążone. Spróbuj za chwilę.', st_net:'Brak połączenia z serwerem Claude. Sprawdź internet i spróbuj ponownie.', st_refusal:'Claude odmówił odpowiedzi na to zapytanie. Zmień opis i spróbuj ponownie.',
-  ap_title:'Własny klucz API (generowanie poza claude.ai)', ap_label:'Klucz API Anthropic', ap_save:'Zapisz klucz', ap_del:'Usuń klucz', ap_rem:'Zapamiętaj w tej przeglądarce', ap_on:'Klucz ustawiony', ap_off:'Brak klucza: generowanie wyłączone', ap_bad:'To nie wygląda na klucz API Anthropic (zaczyna się od sk-ant-).', ap_saved:'Klucz zapisany. Możesz generować kod.', ap_deleted:'Klucz usunięty z tej przeglądarki.',
-  ap_info:'Klucz utworzysz w konsoli Anthropic (Settings → API keys). Zapytania idą prosto z Twojej przeglądarki do Anthropic i są płatne z Twojego konta API, model Claude Opus 5.6. Klucz zostaje tylko w tej przeglądarce. Bez „Zapamiętaj” znika po zamknięciu karty. Nie używaj tej opcji na cudzym lub wspólnym komputerze i ustaw limit wydatków w konsoli.', ap_link:'Otwórz konsolę Anthropic', st_cancel:'Anulowano.',
+  st_open:'Do generowania kodu otwórz aplikację na claude.ai (potrzebne konto Claude). Link jest w ramce wyżej.',
+  st_busy:'Serwery Claude są teraz przeciążone. Spróbuj za chwilę.', st_net:'Brak połączenia z serwerem Claude. Sprawdź internet i spróbuj ponownie.', st_refusal:'Claude odmówił odpowiedzi na to zapytanie. Zmień opis i spróbuj ponownie.',
+  cl_title:'Generowanie kodu działa w wersji na claude.ai', cl_info:'Tu możesz przeglądać przykłady, szablony i historię. Żeby Claude pisał kod i analizował zdjęcia, otwórz aplikację na claude.ai i zaloguj się albo załóż konto.', cl_link:'Otwórz na claude.ai', st_cancel:'Anulowano.',
   basic:'Podstawy', adv:'Rozszerzony', all:'Wszystkie', ph_search:'Szukaj w przykładach',
   adapt:'Dopasuj do moich danych', explain:'Wyjaśnij krok po kroku', none:'Brak wyników.',
   lib_dax:'DAX', lib_sql:'SQL i SAP', lib_vba:'VBA', lib_fabric:'Azure SQL i Fabric',
@@ -115,10 +114,9 @@ en: {
   copy:'Copy', copied:'Copied', selected:'Selected, press Ctrl+C', done:'Done',
   st_writing:'Writing code…', st_need:'Describe what you need first.', st_err:'Could not generate the code. Try again or describe it more precisely.',
   st_rate:'Too many requests at once. Wait a moment and try again.', st_grant:'Permission to use Claude on this page was not given.',
-  st_open:'Generating needs claude.ai or your own API key. Enter the key in “Your own API key” above.',
-  st_badkey:'The API key is invalid or has expired. Check it and enter it again.', st_credit:'Your API account is out of credit. Top it up in the Anthropic Console.', st_busy:'Claude servers are overloaded right now. Try again in a moment.', st_net:'Could not reach the Claude server. Check your connection and try again.', st_refusal:'Claude declined to answer this request. Rephrase it and try again.',
-  ap_title:'Your own API key (generate outside claude.ai)', ap_label:'Anthropic API key', ap_save:'Save key', ap_del:'Remove key', ap_rem:'Remember in this browser', ap_on:'Key set', ap_off:'No key: generating is off', ap_bad:'This does not look like an Anthropic API key (it starts with sk-ant-).', ap_saved:'Key saved. You can generate code.', ap_deleted:'Key removed from this browser.',
-  ap_info:'Create a key in the Anthropic Console (Settings → API keys). Requests go straight from your browser to Anthropic and are billed to your API account, model Claude Opus 5.6. The key stays only in this browser. Without “Remember” it is gone when you close the tab. Don’t use this on a shared computer, and set a spend limit in the Console.', ap_link:'Open the Anthropic Console', st_cancel:'Cancelled.',
+  st_open:'To generate code, open the app on claude.ai (a Claude account is needed). The link is in the box above.',
+  st_busy:'Claude servers are overloaded right now. Try again in a moment.', st_net:'Could not reach the Claude server. Check your connection and try again.', st_refusal:'Claude declined to answer this request. Rephrase it and try again.',
+  cl_title:'Code generation works in the claude.ai version', cl_info:'Here you can browse examples, templates and history. To have Claude write code and read images, open the app on claude.ai and sign in or create an account.', cl_link:'Open on claude.ai', st_cancel:'Cancelled.',
   basic:'Basics', adv:'Advanced', all:'All', ph_search:'Search examples',
   adapt:'Adapt to my data', explain:'Explain step by step', none:'No results.',
   lib_dax:'DAX', lib_sql:'SQL & SAP', lib_vba:'VBA', lib_fabric:'Azure SQL & Fabric',
@@ -406,7 +404,7 @@ async function ask(msgs, el = 'status', wmsg = 'st_writing', extra = {}) {
     if (!sample) {                                    // Claude jeszcze się łączy: czekamy, zamiast zgłaszać błąd
       phase = 'st_connect';
       sample = await Promise.race([samplePromise, new Promise(r => setTimeout(() => r(null), 20000))]);
-      if (!sample) { status(t('st_open'), true, el); if (onClaude === false) { $('apibox').open = true; $('ap_key').focus(); } return null; }
+      if (!sample) { status(t('st_open'), true, el); return null; }
     }
     phase = wmsg;
     const opts = {signal: sig, modelTier: MODE === 'exact' ? 'complex' : 'default'};
@@ -435,9 +433,8 @@ async function ask(msgs, el = 'status', wmsg = 'st_writing', extra = {}) {
     if (live) restore();
     if (sig.aborted) status(t('st_cancel'), false, el);
     else {
-      const m = {rate_limited: 'st_rate', not_granted: 'st_grant', bad_key: 'st_badkey', no_credit: 'st_credit', overloaded: 'st_busy', network: 'st_net', refusal: 'st_refusal'}[e?.code];
+      const m = {rate_limited: 'st_rate', not_granted: 'st_grant', overloaded: 'st_busy', network: 'st_net', refusal: 'st_refusal'}[e?.code];
       status(m ? t(m) : t('st_err'), true, el);
-      if (e?.code === 'bad_key') { $('apibox').open = true; $('ap_key').focus(); }
     }
     return null;
   } finally { clearInterval(tick); setBusy(false, el); }
@@ -772,7 +769,7 @@ function applyLang() {
   document.querySelectorAll('[data-ta]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.ta)); });
   document.querySelectorAll('#langsw button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === L));
   $('t_save').textContent = t(editId ? 'tpl_btn_upd' : 'tpl_btn_save');
-  segs(); dialectOpts($('dialect')); tplOpts(); renderEx(); hist(); renderT(); ckOpts(); renderModes(); renderImgs(); apiRender();
+  segs(); dialectOpts($('dialect')); tplOpts(); renderEx(); hist(); renderT(); ckOpts(); renderModes(); renderImgs();
   if (ck.res) renderCk(ck.res); else ckEmpty();
   if (tStoreKey) tStore(tStoreKey);
   if (st.res) render(st.res); else empty();
@@ -809,97 +806,22 @@ const start = d => {
 if (hot?.ready) hot.ready(start); else start(hot?.data);
 
 /* Claude */
-/* ============ własny klucz API (poza claude.ai, np. GitHub Pages) ============ */
-var KEYK = 'kodgen.apikey', API_MODEL = 'claude-opus-5-6';
+/* ============ poza claude.ai: tylko odnośnik do wersji na claude.ai ============ */
 var onClaude = null;                                  // null = jeszcze nie wiadomo, true = claude.ai, false = zwykła strona
-function keyGet() { try { return localStorage.getItem(KEYK) || sessionStorage.getItem(KEYK) || ''; } catch { return ''; } }
-function keySet(k, remember) {
-  try { localStorage.removeItem(KEYK); sessionStorage.removeItem(KEYK); if (k) (remember ? localStorage : sessionStorage).setItem(KEYK, k); } catch {}
-}
-var SDK = null;
-function loadSdk() {                                  // oficjalna biblioteka Anthropic, wczytywana dopiero przy pierwszym użyciu
-  return SDK ||= new Promise((res, rej) => {
-    const sc = document.createElement('script'); sc.src = 'anthropic-sdk.js';
-    sc.onload = () => window.Anthropic ? res(window.Anthropic) : rej(new Error('sdk'));
-    sc.onerror = () => { SDK = null; rej({code: 'network'}); };
-    document.head.appendChild(sc);
-  });
-}
-async function blobB64(b) {
-  const u = new Uint8Array(await b.arrayBuffer()); let s = '';
-  for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
-  return btoa(s);
-}
-function apiErr(e, sig) {
-  if (sig?.aborted) return e;
-  const st = e?.status;
-  if (st === 401 || st === 403) return {code: 'bad_key'};
-  if (st === 429) return {code: 'rate_limited'};
-  if (st === 529 || st === 503 || st === 500) return {code: 'overloaded'};
-  if (st === 400 && /credit|balance|billing/i.test(e?.message || '')) return {code: 'no_credit'};
-  if (!st) return {code: 'network'};
-  return {code: 'api', message: e?.message};
-}
-function makeApiSample(key) {
-  const call = async (msgs, o = {}) => {
-    const Anthropic = await loadSdk();
-    const client = new Anthropic({apiKey: key, dangerouslyAllowBrowser: true});
-    const m = msgs.map(x => ({role: x.role, content: x.content}));
-    if (o.images?.length) {
-      const imgs = await Promise.all(o.images.map(async b => ({type: 'image', source: {type: 'base64', media_type: /^image\/(png|jpeg|gif|webp)$/.test(b.type) ? b.type : 'image/png', data: await blobB64(b)}})));
-      m[0] = {role: 'user', content: [...imgs, {type: 'text', text: m[0].content}]};
-    }
-    let text = '', msg;
-    try {
-      const stream = client.beta.messages.stream({
-        model: API_MODEL, max_tokens: 32000,
-        output_config: {effort: o.modelTier === 'complex' ? 'high' : 'low'},
-        betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
-        messages: m,
-      }, {signal: o.signal});
-      stream.on('text', d => { text += d; o.onText?.({text, delta: d}); });
-      msg = await stream.finalMessage();
-    } catch (e) { throw apiErr(e, o.signal); }
-    if (msg.stop_reason === 'refusal') throw {code: 'refusal'};
-    return {text: msg.content.filter(b => b.type === 'text').map(b => b.text).join(''), truncated: msg.stop_reason === 'max_tokens'};
-  };
-  call.json = async (msgs, o) => parseLoose((await call(msgs, o)).text);
-  call.limits = async () => ({images: true});
-  call.api = true;
-  return call;
-}
+try { localStorage.removeItem('kodgen.apikey'); sessionStorage.removeItem('kodgen.apikey'); } catch {}  // usuń klucz z dawnej wersji
 function apiShow() {
   const r = (location.hash.slice(1) || 'generator');
   $('apibox').hidden = onClaude !== false || !['generator', 'sprawdz'].includes(r);
 }
-function apiRender() {
-  const k = keyGet();
-  $('ap_state').textContent = k ? `${t('ap_on')} (…${k.slice(-4)})` : t('ap_off');
-  $('ap_state').className = k ? 'apon' : '';
-  $('ap_del').hidden = !k;
-  if (!k && onClaude === false) $('apibox').open = true;
-}
-$('ap_save').addEventListener('click', () => {
-  const k = $('ap_key').value.trim();
-  if (!/^sk-ant-[A-Za-z0-9_-]{10,}$/.test(k)) { $('ap_msg').textContent = t('ap_bad'); $('ap_msg').className = 'err'; $('ap_key').focus(); return; }
-  keySet(k, $('ap_rem').checked); $('ap_key').value = '';
-  sample = makeApiSample(k); $('ap_msg').textContent = t('ap_saved'); $('ap_msg').className = '';
-  status('', false); status('', false, 'ck_status'); apiRender();
-});
-$('ap_key').addEventListener('keydown', e => { if (e.key === 'Enter') $('ap_save').click(); });
-$('ap_del').addEventListener('click', () => {
-  keySet(''); sample = null; $('ap_msg').textContent = t('ap_deleted'); $('ap_msg').className = ''; apiRender();
-});
 
 const samplePromise = (async () => {
   let s = null;
   try { s = await window.claude?.use?.('sample'); } catch { s = null; }
   onClaude = !!s;
-  if (!s) { const k = keyGet(); if (k) s = makeApiSample(k); }
   return s || null;
 })();
 samplePromise.then(x => {
-  sample = x || null; apiShow(); apiRender();
+  sample = x || null; apiShow();
   if (!sample && !busy && !$('status').textContent) status(t('st_open'), true);
 });
 

@@ -30,21 +30,17 @@ Never include real API keys, passwords or company data in a report.
 ## Scope
 
 In scope:
-- **API key handling** in the "Your own API key" panel: for example, the key leaking anywhere other than `api.anthropic.com`, or being readable by another site.
 - **Cross-site scripting (XSS)**: model output, templates, history or library examples being run as HTML or script.
-- **Bundled dependencies** (`anthropic-sdk.js`) with known vulnerabilities.
+- **Data stored in the browser** (templates and history in `localStorage`) being readable by another site.
 
 Out of scope:
 - The quality or correctness of generated code. AI-generated code must always be reviewed before running it. Please open a normal issue for wrong code.
 - Vulnerabilities in claude.ai, the Anthropic API or GitHub themselves. Report those to [Anthropic](https://www.anthropic.com/responsible-disclosure-policy) or [GitHub](https://bounty.github.com/).
-- Anything that requires physical access to an unlocked computer where a user chose "Remember in this browser" for their API key.
+- Anything that requires physical access to an unlocked computer.
 
-## How API keys are handled
+## API keys
 
-- The key is stored only in the user's browser: in `sessionStorage` by default, or in `localStorage` if "Remember in this browser" is ticked.
-- It is sent only to `https://api.anthropic.com`, through the official [`@anthropic-ai/sdk`](https://github.com/anthropics/anthropic-sdk-typescript) library.
-- It is never sent to this repository, GitHub Pages or any other server.
-- Users should set a spend limit in the Anthropic Console, avoid saving the key on shared computers, and revoke it there if they think it has leaked.
+The app does not ask for, store or send any API key. Code generation runs only inside claude.ai, under the visitor's own Claude account.
 
 ---
 
