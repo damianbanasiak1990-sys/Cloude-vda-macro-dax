@@ -623,7 +623,9 @@ DELETE FROM x WHERE rn > 1;`},
 `MERGE INTO Klienci AS t
 USING KlienciImport AS s
     ON t.KlientID = s.KlientID
-WHEN MATCHED AND (t.Nazwa <> s.Nazwa OR t.Miasto <> s.Miasto) THEN
+WHEN MATCHED AND EXISTS (SELECT t.Nazwa, t.Miasto
+                         EXCEPT
+                         SELECT s.Nazwa, s.Miasto) THEN   -- wykrywa też zmiany z/na NULL
     UPDATE SET t.Nazwa = s.Nazwa, t.Miasto = s.Miasto
 WHEN NOT MATCHED BY TARGET THEN
     INSERT (KlientID, Nazwa, Miasto)
@@ -999,6 +1001,7 @@ End Sub`},
         d(dane(i, 1)) = d(dane(i, 1)) + dane(i, 2)
     Next i
 
+    ws.Range("F:G").ClearContents              ' usuń poprzedni wynik
     ws.Range("F1:G1").Value = Array("Region", "Suma")
     w = 2
     For Each k In d.Keys
@@ -1048,7 +1051,9 @@ End Sub`},
         Set wb = Workbooks.Add(xlWBATWorksheet)
         src.Range("A1").CurrentRegion.SpecialCells(xlCellTypeVisible) _
             .Copy wb.Worksheets(1).Range("A1")
+        Application.DisplayAlerts = False   ' nadpisz istniejący plik bez pytania
         wb.SaveAs folder & k & ".xlsx", FileFormat:=xlOpenXMLWorkbook
+        Application.DisplayAlerts = True
         wb.Close SaveChanges:=False
     Next k
     src.AutoFilterMode = False
@@ -1081,7 +1086,8 @@ End Sub`},
         plik = Dir()
     Loop
     Application.ScreenUpdating = True
-    MsgBox "Scalono. Wierszy danych: " & w - 2
+    If w = 1 Then MsgBox "Brak plików .xlsx w folderze " & folder Else _
+        MsgBox "Scalono. Wierszy danych: " & w - 2
 End Sub`},
 {g:['Pliki i foldery','Files & folders'],t:['Okno wyboru folderu i pliku','Folder and file picker'],d:['Funkcje pomocnicze: zwracają ścieżkę wybraną przez użytkownika albo pusty tekst po anulowaniu.','Helper functions: return the path the user picked, or an empty string on cancel.'],c:
 `Function WybierzFolder() As String
